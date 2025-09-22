@@ -1,0 +1,40 @@
+# Challenge Name - Category (CTF名:root-me 年:常設）
+- Upload:1:06 PM 05/24/2023
+- **Category**: Forensic
+- **Time**: 約3.0時間
+- **Level**: 1
+- **Author**: kagari
+
+## 📄 Description
+Your cousin found a USB drive in the library this morning. He’s not very good with computers, so he’s hoping you can find the owner of this stick!
+あなたのいとこが今朝、図書館でUSBメモリを見つけました。彼はコンピューターにあまり詳しくないので、このメモリの持ち主を見つけてほしいと頼んでいます！
+
+The flag is the owner’s identity in the form firstname_lastname
+フラグは所有者の身元情報で、形式は firstname_lastname です
+
+sha256sum: cd9f4ada5e2a97ec6def6555476524712760e3d8ee99c26ec2f11682a1194778
+
+## 📂 Provided Files
+- ch39.gz
+- usb.image
+
+## 🌐 Environment
+- URL: https://www.root-me.org/en/Challenges/Forensic/Deleted-file?lang=en
+
+## 🔍 Solution
+1. gzファイルをLinuxで解凍する
+2. fileコマンドでUSBのファイル形式を見極める
+3. mkdirコマンドで/homeに新規ディレクトリを作成し、ここにusb.imageをmountする
+4. flsコマンドでディスクイメージ内のファイルを列挙し、隠しファイルを探し出す
+5. 隠しPNGファイルをexiftoolコマンドで分析し、Creator欄を見る
+6. firstname_lastnameの形式にして回答するとclearする
+
+## 🤔 Feelings
+まずは解凍した後にfileコマンドでファイル形式を分析した。
+
+そのあとcatやstringsコマンドでバイナリをgrepなり、
+リバースエンジニアリングしてflagを探そうとしたが、
+それらしいものは見つからなかったためchatgptに質問した。
+
+その後もグダりつつも、おおよそSolution通りの手順でクリアできました。
+これでレベル1のvery easyなので恐ろしいです。
